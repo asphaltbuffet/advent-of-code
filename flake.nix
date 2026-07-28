@@ -10,7 +10,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     elf = {
-      url = "github:asphaltbuffet/elf/v0.6.3";
+      url = "github:asphaltbuffet/elf/v0.7.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

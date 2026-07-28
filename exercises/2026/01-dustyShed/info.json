@@ -1,0 +1,28 @@
+{
+  "id": "2026-01",
+  "title": "Dusty Shed",
+  "year": 2026,
+  "day": 1,
+  "url": "https://adventofcode.com/2026/day/1",
+  "data": {
+    "inputFile": "input.txt",
+    "testCases": {
+      "one": [
+        {
+          "input": "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76",
+          "expected": "186276"
+        }
+      ],
+      "two": [
+        {
+          "input": "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76",
+          "expected": "193050"
+        }
+      ]
+    },
+    "answers": {
+      "a": "82169685",
+      "b": "201179790"
+    }
+  }
+}
