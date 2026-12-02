@@ -2,6 +2,7 @@
 package exercises
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/asphaltbuffet/advent-of-code/internal/common"
@@ -12,24 +13,50 @@ type Exercise struct {
 	common.BaseExercise
 }
 
-// color order: roygbv
-var colormap = map[rune]map[rune]int{
-	'r': {'r': 6, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5},
-	'o': {'o': 6, 'y': 1, 'g': 2, 'b': 3, 'v': 4, 'r': 5},
-	'y': {'y': 6, 'g': 1, 'b': 2, 'v': 3, 'r': 4, 'o': 5},
-	'g': {'g': 6, 'b': 1, 'v': 2, 'r': 3, 'o': 4, 'y': 5},
-	'b': {'b': 6, 'v': 1, 'r': 2, 'o': 3, 'y': 4, 'g': 5},
-	'v': {'v': 6, 'r': 1, 'o': 2, 'y': 3, 'g': 4, 'b': 5},
+const (
+	cycle = "roygbv" // waypoint colors in ring order
+	lap   = len(cycle)
+	start = 0 // the robot starts at red
+)
+
+// backward is the greedy visit order for part two: from red, walking the
+// cycle backward makes every hop as long as possible (r, v, b, g, y, o).
+var backward = [lap]int{0, 5, 4, 3, 2, 1}
+
+// distance is the forward step count around the ring; a repeated color is a
+// full lap.
+func distance(from, to int) int {
+	return (to-from+lap-1)%lap + 1
+}
+
+// parse converts the program into ring positions.
+func parse(instr string) ([]int, error) {
+	s := strings.TrimSpace(instr)
+	colors := make([]int, len(s))
+
+	for i := range len(s) {
+		c := strings.IndexByte(cycle, s[i])
+		if c < 0 {
+			return nil, fmt.Errorf("invalid color %q at offset %d", s[i], i)
+		}
+
+		colors[i] = c
+	}
+
+	return colors, nil
 }
 
 // One returns the answer to the first part of the exercise.
 func (e Exercise) One(instr string) (any, error) {
-	var total int
-	curr := 'r'
+	colors, err := parse(instr)
+	if err != nil {
+		return nil, err
+	}
 
-	for _, c := range instr {
-		total += colormap[curr][c]
-		curr = c
+	total, from := 0, start
+	for _, to := range colors {
+		total += distance(from, to)
+		from = to
 	}
 
 	return total, nil
@@ -37,17 +64,25 @@ func (e Exercise) One(instr string) (any, error) {
 
 // Two returns the answer to the second part of the exercise.
 func (e Exercise) Two(instr string) (any, error) {
-	var total int
-	curr := 'r'
+	colors, err := parse(instr)
+	if err != nil {
+		return nil, err
+	}
 
-	for _, c := range "rvbgyo" {
-		n := strings.Count(instr, string(c))
+	var counts [lap]int
+	for _, c := range colors {
+		counts[c]++
+	}
+
+	total, from := 0, start
+	for _, to := range backward {
+		n := counts[to]
 		if n == 0 {
 			continue
 		}
 
-		total += colormap[curr][c] + (n-1)*6
-		curr = c
+		total += distance(from, to) + (n-1)*lap
+		from = to
 	}
 
 	return total, nil
