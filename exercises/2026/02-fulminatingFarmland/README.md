@@ -12,10 +12,13 @@
 
 ## Go
 
-A nested `map[rune]map[rune]int` table holds the distance between every pair
-of colors. Part one walks the instructions from a red start and sums the
-lookups. Part two visits the colors once in reverse cycle order (r, v, b, g, y,
-o), skipping absent ones, and adds a full lap of 6 for every repeat of a color.
+Input is parsed once into ring positions (`strings.IndexByte` into `"roygbv"`),
+and an unknown color returns an error instead of silently scoring 0. The
+distance is arithmetic, `(to-from+5)%6 + 1`, replacing the old hand-written
+36-entry nested map. Part one sums the hops from a red start. Part two counts
+colors in one pass into a `[6]int` array, then visits them in reverse cycle
+order (r, v, b, g, y, o), skipping absent ones and adding a full lap of 6 for
+every repeat of a color.
 
 ```text
 ╭──────────────────────────────────────╮
@@ -23,18 +26,18 @@ o), skipping absent ones, and adds a full lap of 6 for every repeat of a color.
 ╰──────────────────────────────────────╯
 
 Testing (Go)…
-1.0:  PASS             0.479µs
-1.1:  PASS             0.428µs
-1.2:  PASS             7.375µs
-1.3:  PASS             0.298µs
-2.0:  PASS             1.322µs
-2.1:  PASS             1.590µs
-2.2:  PASS             1.051µs
-2.3:  PASS             2.884µs
+1.0:  PASS             0.918µs
+1.1:  PASS             1.326µs
+1.2:  PASS             2.366µs
+1.3:  PASS             3.349µs
+2.0:  PASS             1.632µs
+2.1:  PASS             2.079µs
+2.2:  PASS             1.902µs
+2.3:  PASS            23.521µs
 
 Solving (Go)…
-1.0:  PASS            34.589µs
-2.0:  PASS             1.824µs
+1.0:  PASS            15.243µs
+2.0:  PASS            15.492µs
 ```
 
 ## Rust
