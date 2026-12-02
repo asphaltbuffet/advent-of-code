@@ -1,0 +1,52 @@
+{
+  "id": "2026-02",
+  "title": "Fulminating Farmland",
+  "year": 2026,
+  "day": 2,
+  "url": "https://adventofcode.com/2026/day/2",
+  "data": {
+    "inputFile": "input.txt",
+    "testCases": {
+      "one": [
+        {
+          "input": "obbvb",
+          "expected": "16"
+        },
+        {
+            "input": "roygbv",
+            "expected": "11"
+        },
+        {
+            "input": "vbgyor",
+            "expected": "30"
+        },
+        {
+            "input": "vvvvvv",
+            "expected": "35"
+        }
+      ],
+      "two": [
+        {
+          "input": "rybryb",
+          "expected": "32"
+        },
+        {
+          "input": "vrvbvg",
+          "expected": "33"
+        },
+        {
+          "input": "groovyyoyo",
+          "expected": "55"
+        },
+        {
+          "input": "roygbvroygbvroygbv",
+          "expected": "103"
+        }
+      ]
+    },
+    "answers": {
+      "a": "3769",
+      "b": "6175"
+    }
+  }
+}
