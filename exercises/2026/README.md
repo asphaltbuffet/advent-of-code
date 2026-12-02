@@ -7,7 +7,7 @@
 | Title                               | Stars | Solutions |
 | ----------------------------------- | :---: | --------- |
 | [Day 1: Dusty Shed][rm1]            |  ⭐⭐ | [Go][go1] · [Rust][rs1] · [Python][py1] |
-| [Day 2: Fulminating Farmland][rm2]  |  ⭐⭐ | [Go][go2] |
+| [Day 2: Fulminating Farmland][rm2]  |  ⭐⭐ | [Go][go2] · [Rust][rs2] · [Python][py2] |
 
 ## 2026 Run Times
 
@@ -22,3 +22,5 @@
 
 [rm2]: 02-fulminatingFarmland/README.md
 [go2]: 02-fulminatingFarmland/go
+[rs2]: 02-fulminatingFarmland/rs
+[py2]: 02-fulminatingFarmland/py
