@@ -1,0 +1,28 @@
+{
+  "id": "2026-05",
+  "title": "Rhythmic Factory",
+  "year": 2026,
+  "day": 5,
+  "url": "https://adventofcode.com/2026/day/5",
+  "data": {
+    "inputFile": "input.txt",
+    "testCases": {
+      "one": [
+        {
+          "input": "[9] [*9] [/2] [1->9] [oct] [bksp]",
+          "expected": "4268"
+        }
+      ],
+      "two": [
+        {
+          "input": "[9] [*9] [/2] [1->9] [oct] [bksp]",
+          "expected": "35332647"
+        }
+      ]
+    },
+    "answers": {
+      "a": "19411",
+      "b": "40602650"
+    }
+  }
+}
