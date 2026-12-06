@@ -10,6 +10,16 @@
 
 -->
 
+## Notes
+
+**Part One.** Count how often each ID appears, then take the three most
+frequent IDs and multiply them together.
+
+**Part Two.** Same frequency table, but take the three least frequent IDs
+instead. The Go version builds the table in a map and sorts the
+`(id, count)` pairs by count (descending for part one, ascending for part two);
+the Rust and Python versions avoid the full sort, as described below.
+
 ## Go
 
 ```text
@@ -17,13 +27,9 @@
 │        2026 Day 1: Dusty Shed        │
 ╰──────────────────────────────────────╯
 
-Testing (Go)…
-1.0:  PASS             2.211µs
-2.0:  PASS             9.826µs
-
 Solving (Go)…
-1.0:  PASS           121.168µs
-2.0:  PASS           187.461µs
+1.0:  PASS           110.770µs
+2.0:  PASS            96.128µs
 ```
 
 ## Rust
@@ -39,13 +45,9 @@ table is never fully sorted. The product is an exact `u64` iterator fold.
 │        2026 Day 1: Dusty Shed        │
 ╰──────────────────────────────────────╯
 
-Testing (Rust)…
-1.0:  PASS             2.424µs
-2.0:  PASS             2.444µs
-
 Solving (Rust)…
-1.0:  PASS            44.605µs
-2.0:  PASS            42.253µs
+1.0:  PASS            53.010µs
+2.0:  PASS            54.159µs
 ```
 
 ## Python
@@ -60,15 +62,11 @@ three ids.
 │        2026 Day 1: Dusty Shed        │
 ╰──────────────────────────────────────╯
 
-Testing (Python)…
-1.0:  PASS            77.486µs
-2.0:  PASS            68.902µs
-
 Solving (Python)…
-1.0:  PASS           492.334µs
-2.0:  PASS           378.370µs
+1.0:  PASS           338.315µs
+2.0:  PASS           323.057µs
 ```
 
-## 2026 Day 1 Run Times
+## Run Times
 
 ![2026 day 1 exercise run-time graphs](run-times.png)
